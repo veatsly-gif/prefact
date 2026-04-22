@@ -1,0 +1,13 @@
+---
+description: Prefact client UI tokens, glass surfaces, and motion
+globs: client/**/*
+alwaysApply: false
+---
+
+# Client: styling, glass UI, and motion
+
+- **Brand tokens:** Use `prefact-*` colors from `tailwind.config.js` (e.g. `text-prefact-ink`, `bg-prefact-surface`, `text-prefact-brand`). For full-page backdrops, pair `bg-dashboard-gradient` with `dark:bg-dashboard-gradient-dark`. Prefer `shadow-prefact-lift` / `shadow-prefact-chip` / `shadow-prefact-soft` for elevation, not ad-hoc shadows.
+- **Glass primary actions:** Use `GlassPillButton` (`src/components/web/GlassPillButton.tsx`) for primary glass CTAs (e.g. Logout, Sign in). Override shape/size with `className` (`h-12`, `w-full`, `rounded-2xl`) to align with nearby inputs; do not use solid `Button` with `bg-prefact-brand` for the same role on the same flow unless redesigning the pattern.
+- **Inline glass (checkboxes, chips):** Match the same vocabulary as `GlassPillButton`: light gradient, `border-white/30`, `ring-white/50`, `backdrop-blur-md`, and the dark-mode slate pair from that file. Avoid inventing a second glass system.
+- **Segmented / tab thumb motion:** Reuse `src/lib/glassMotion.ts` — `GLASS_DUR` for timing, `playEqualSegmentThumbSequence` for two-segment toggles, `playBoxTabSequence` (and helpers) for variable-width tabs. Call `prefersReducedMotion()` and skip or shorten animations when true.
+- **Shadcn `Button`:** Use for non-glass patterns (e.g. future dense tables or modals) or clearly secondary actions; it is not the default for the marketing-style glass shell.

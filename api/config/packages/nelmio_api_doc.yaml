@@ -1,0 +1,17 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Prefact API
+            description: Family / group super-app API (budget, tasks, docs).
+            version: 0.1.0
+        components:
+            securitySchemes:
+                cookieAuth:
+                    type: apiKey
+                    in: cookie
+                    name: PHPSESSID
+        security:
+            - cookieAuth: []
+    areas:
+        path_patterns:
+            - ^/api(?!/doc)

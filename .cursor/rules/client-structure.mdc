@@ -1,0 +1,14 @@
+---
+description: Client app layout, platform split, and data-layer conventions
+globs: client/**/*
+alwaysApply: false
+---
+
+# Client: structure and platforms
+
+- **Stack:** Vite, React, TypeScript, Tailwind, TanStack Query. Shadcn-style primitives live under `src/components/ui/`.
+- **Web vs Telegram:** Keep separate trees. Web-only chrome lives in `src/components/web/`, `src/layouts/web/`, `src/pages/web/`. Telegram uses `src/layouts/telegram/` and `src/pages/telegram/`. Do not import web-only components into Telegram routes (and vice versa).
+- **Shared logic:** `src/features/*` holds API clients, types, and hooks (`use*`). Cross-platform form fields without platform chrome (e.g. auth form body) belong here; **submit buttons and outer layout** are chosen by the page (`submitSlot` pattern).
+- **Router:** `src/router.tsx` selects `Web*` vs `Telegram*` pages via `detectPlatform()` in `src/lib/platform.ts`. New screens need an explicit web + telegram pair or a documented exception.
+- **Server state:** Use TanStack Query; colocate `useQuery` / `useMutation` helpers in `src/features/<domain>/hooks.ts` and HTTP in `api.ts`.
+- **Imports:** Use the `@/` alias (`src/`) consistently.
